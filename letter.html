@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Beautiful Surprise</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body {
+    background: linear-gradient(150deg, #FFF0F5 0%, #FFF8F2 50%, #F5F0FF 100%);
+    min-height: 100vh;
+  }
+
+  /* Unfolding letter animation */
+  .letter-unfold-wrap {
+    perspective: 900px;
+    margin: 28px auto;
+    width: 260px;
+    height: 180px;
+  }
+  .letter-paper-anim {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #fffef8, #fef6e4);
+    border: 1px solid rgba(200,168,100,0.35);
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(212,112,138,0.18), 0 2px 8px rgba(0,0,0,0.06);
+    transform: rotateX(80deg) scaleY(0.3);
+    transform-origin: bottom center;
+    transition: transform 1.2s cubic-bezier(0.34,1.56,0.64,1);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-paper-anim.unfolded {
+    transform: rotateX(0deg) scaleY(1);
+  }
+  .letter-paper-anim::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blush), var(--rose), var(--blush));
+  }
+  .letter-inner-line {
+    width: 80%; height: 1.5px;
+    background: rgba(180,200,220,0.3);
+    border-radius: 1px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .letter-inner-line.visible { opacity: 1; }
+  .letter-heart {
+    font-size: 24px;
+    opacity: 0;
+    transition: opacity 0.5s 0.8s;
+  }
+  .letter-paper-anim.unfolded .letter-heart { opacity: 1; }
+  .letter-paper-anim.unfolded .letter-inner-line { opacity: 1; }
+
+  /* Frame art visual */
+  .frame-visual {
+    width: 120px; height: 90px;
+    border: 4px solid var(--gold);
+    border-radius: 4px;
+    margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 4px 16px rgba(201,149,106,0.3), inset 0 0 20px rgba(201,149,106,0.08);
+    position: relative;
+    animation: frameGlow 3s ease-in-out infinite;
+  }
+  .frame-visual::before, .frame-visual::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(201,149,106,0.3);
+    border-radius: 2px;
+  }
+  @keyframes frameGlow {
+    0%,100% { box-shadow: 0 4px 16px rgba(201,149,106,0.3), inset 0 0 20px rgba(201,149,106,0.08); }
+    50%      { box-shadow: 0 6px 30px rgba(201,149,106,0.5), inset 0 0 30px rgba(201,149,106,0.15); }
+  }
+
+  .gift-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin: 28px 0;
+    flex-wrap: wrap;
+  }
+  .gift-item {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--deep);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .gift-item.appeared { opacity: 1; transform: translateY(0); }
+  .gift-emoji { font-size: 36px; }
+
+  .chapter-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--rose);
+    opacity: 0.7;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .btn-wrap { text-align:center; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<canvas id="petals-canvas"></canvas>
+<div id="page-transition"></div>
+<nav class="nav-dots">
+  <div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div>
+  <div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div>
+</nav>
+<button id="music-btn">♩</button>
+<div class="page-indicator">04 / 06</div>
+
+<div class="page-wrap">
+  <div class="chapter-label reveal reveal-delay-1">Chapter Three</div>
+  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:var(--deep);text-align:center;margin-bottom:8px;" class="reveal reveal-delay-1">A Beautiful</h1>
+  <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.4rem,3vw,2.4rem);color:var(--rose);text-align:center;margin-bottom:48px;" class="reveal reveal-delay-2">Surprise 🎁</div>
+
+  <div class="story-card reveal reveal-delay-2" style="max-width:700px;">
+    <div class="floral-corner floral-tl">✿</div>
+    <div class="floral-corner floral-br">✿</div>
+
+    <!-- Unfolding letter -->
+    <div class="letter-unfold-wrap">
+      <div class="letter-paper-anim" id="letterAnim">
+        <div class="letter-heart">💌</div>
+        <div class="letter-inner-line"></div>
+        <div class="letter-inner-line"></div>
+        <div class="letter-inner-line" style="width:55%"></div>
+      </div>
+    </div>
+
+    <!-- Gift items -->
+    <div class="gift-row">
+      <div class="gift-item" id="g1"><div class="gift-emoji">✉️</div><div>The Letter</div></div>
+      <div class="gift-item" id="g2"><div class="gift-emoji">🎨</div><div>The Artwork</div></div>
+      <div class="gift-item" id="g3">
+        <div class="frame-visual">🖼️</div>
+        <div style="margin-top:6px;">The Frame</div>
+      </div>
+    </div>
+
+    <div class="story-text">
+      <p>The letter you gave me was something I never saw coming. Not for a single moment did I expect it.</p>
+
+      <p>When I held it in my hands — that carefully folded letter, the beautiful artwork, and the frame — I stood there quietly for a moment, and felt something genuinely, unexpectedly <span class="highlight">move inside me.</span></p>
+
+      <p>To someone looking from the outside, it might seem like a simple gift. A letter. A piece of art. A frame.</p>
+
+      <p>But to me — it was none of those things. It was <span class="bold-serif">proof that someone saw me</span>, thought of me, and took the time to say something kind. And that, dear girl, is one of the rarest and most beautiful things one human being can offer another.</p>
+
+      <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+      <p style="font-style:italic; text-align:center; opacity:0.8; line-height:2;">
+        The effort you and your friends put into it<br>
+        made it something I will carry<br>
+        <span class="bold-serif">long after the memory of the day fades.</span>
+      </p>
+    </div>
+
+    <div class="btn-wrap">
+      <a class="btn-next" data-nav="poem.html">Something I Wrote for You →</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  setTimeout(() => {
+    document.getElementById('letterAnim').classList.add('unfolded');
+  }, 700);
+  setTimeout(() => {
+    ['g1','g2','g3'].forEach((id,i) => {
+      setTimeout(() => document.getElementById(id).classList.add('appeared'), i * 300);
+    });
+  }, 1200);
+</script>
+</body>
+</html>

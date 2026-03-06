@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Story for You</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body { background: linear-gradient(160deg, #FFF0F3 0%, #FFF8F0 50%, #F5ECF5 100%); }
+
+  .welcome-wrap {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    position: relative; z-index: 1;
+  }
+
+  .top-script {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    letter-spacing: 4px;
+    color: var(--rose);
+    opacity: 0.75;
+    margin-bottom: 48px;
+    text-transform: uppercase;
+  }
+
+  /* ── Envelope ── */
+  .envelope-scene {
+    position: relative;
+    width: 220px; height: 160px;
+    margin: 0 auto 48px;
+    cursor: none;
+  }
+
+  .env-body {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 140px;
+    background: linear-gradient(160deg, #fce4ec, #f8d7da);
+    border-radius: 4px 4px 12px 12px;
+    box-shadow: 0 12px 48px rgba(212,112,138,0.25), 0 4px 12px rgba(212,112,138,0.15);
+    overflow: hidden;
+  }
+  .env-body::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70px;
+    background: linear-gradient(180deg, transparent, rgba(212,112,138,0.08));
+  }
+  .env-shine {
+    position: absolute;
+    top: 12px; left: 18px;
+    width: 40px; height: 3px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 2px;
+    transform: rotate(-15deg);
+  }
+
+  /* Envelope flap */
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 90px;
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+  }
+  .env-flap svg { width: 100%; height: 100%; }
+
+  /* Open state */
+  .envelope-scene.opened .env-flap {
+    transform: rotateX(-170deg);
+  }
+  .envelope-scene.opened .env-letter {
+    transform: translateY(-50px);
+    opacity: 1;
+  }
+
+  /* Letter peeking out */
+  .env-letter {
+    position: absolute;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: 130px; height: 80px;
+    background: #fff9f0;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transform: translateX(-50%) translateY(60px);
+    opacity: 0;
+    transition: transform 0.7s 0.5s ease, opacity 0.5s 0.6s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--rose);
+    text-align: center;
+    padding: 10px;
+    z-index: 1;
+    line-height: 1.6;
+  }
+
+  /* Glow pulse on envelope */
+  .env-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,196,206,0.35) 0%, transparent 70%);
+    animation: glowPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50%       { transform: scale(1.15); opacity: 1; }
+  }
+
+  /* Click hint */
+  .click-hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--rose);
+    opacity: 0.7;
+    margin-bottom: 20px;
+    animation: hintBounce 2s ease-in-out infinite;
+  }
+  @keyframes hintBounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+  .envelope-scene.opened + .click-hint { opacity: 0; }
+
+  /* Main title */
+  .welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .welcome-title span {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .welcome-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: #7a4560;
+    font-style: italic;
+    line-height: 1.8;
+    max-width: 420px;
+    margin: 0 auto 42px;
+    opacity: 0.85;
+  }
+
+  /* Decorative lines around title */
+  .title-line {
+    display: flex; align-items: center; gap: 16px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .title-line::before, .title-line::after {
+    content: '';
+    flex: 1; max-width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blush));
+  }
+  .title-line::after {
+    background: linear-gradient(90deg, var(--blush), transparent);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="petals-canvas"></canvas>
+<div id="page-transition"></div>
+
+<!-- Nav dots -->
+<nav class="nav-dots">
+  <div class="nav-dot" title="Welcome"></div>
+  <div class="nav-dot" title="First Meeting"></div>
+  <div class="nav-dot" title="Funny Memory"></div>
+  <div class="nav-dot" title="The Letter"></div>
+  <div class="nav-dot" title="Poem"></div>
+  <div class="nav-dot" title="Final"></div>
+</nav>
+
+<button id="music-btn" title="Toggle music">♩</button>
+<div class="page-indicator">01 / 06</div>
+
+<div class="welcome-wrap">
+
+  <!-- Top label -->
+  <div class="top-script reveal reveal-delay-1">For a truly wonderful girl</div>
+
+  <!-- Envelope -->
+  <div class="envelope-scene reveal reveal-delay-2" id="envelope" title="Click to open">
+    <div class="env-glow"></div>
+    <div class="env-body">
+      <div class="env-shine"></div>
+    </div>
+    <div class="env-letter">A small story,<br>just for you...</div>
+    <div class="env-flap">
+      <svg viewBox="0 0 220 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f8d7da"/>
+            <stop offset="100%" stop-color="#f2c4ce"/>
+          </linearGradient>
+        </defs>
+        <path d="M 0 0 L 110 80 L 220 0 Z" fill="url(#flapGrad)" stroke="#e8b4be" stroke-width="0.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="click-hint reveal reveal-delay-2">✦ click the envelope ✦</div>
+
+  <!-- Title -->
+  <div class="reveal reveal-delay-3">
+    <div class="title-line">
+      <div class="welcome-title">A <span>Small Story</span></div>
+    </div>
+    <div class="welcome-title" style="font-size: clamp(1.4rem,3vw,2.4rem); font-weight:400; font-style:italic; color: var(--gold); margin-top:4px;">I Wanted to Share With You</div>
+  </div>
+
+  <p class="welcome-sub reveal reveal-delay-4">
+    Some moments are too precious to keep silent.<br>
+    This is one of them.
+  </p>
+
+  <a class="btn-next reveal reveal-delay-4" data-nav="first-meeting.html">
+    Open the Story &nbsp;→
+  </a>
+
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  document.getElementById('envelope').addEventListener('click', function() {
+    this.classList.toggle('opened');
+  });
+</script>
+</body>
+</html>

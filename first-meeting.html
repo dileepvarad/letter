@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The First Moment</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body {
+    background: linear-gradient(145deg, #FFF8F0 0%, #FEF0F4 60%, #F5EDF8 100%);
+    min-height: 100vh;
+  }
+
+  .page-bg-deco {
+    position: fixed;
+    inset: 0; z-index: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,196,206,0.18) 0%, transparent 70%);
+  }
+  .bg-c1 { width:600px; height:600px; top:-100px; right:-100px; }
+  .bg-c2 { width:400px; height:400px; bottom:-80px; left:-80px; }
+
+  .chapter-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--rose);
+    opacity: 0.7;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--deep);
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .page-title-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 48px;
+    opacity: 0.85;
+  }
+
+  /* Phone bounce icon */
+  .phone-icon {
+    font-size: 52px;
+    display: block;
+    text-align: center;
+    margin-bottom: 28px;
+    animation: phoneBounce 1.8s ease-in-out infinite;
+  }
+  @keyframes phoneBounce {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    25%      { transform: translateY(-12px) rotate(5deg); }
+    50%      { transform: translateY(-6px) rotate(-3deg); }
+    75%      { transform: translateY(-10px) rotate(4deg); }
+  }
+
+  /* Exam hall visual */
+  .hall-scene {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 28px 0;
+    opacity: 0.45;
+  }
+  .desk-figure {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .figure-head {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--rose);
+    opacity: 0.6;
+  }
+  .figure-body {
+    width: 2px; height: 20px;
+    background: var(--rose);
+  }
+  .figure-desk {
+    width: 28px; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .highlighted-moment {
+    background: linear-gradient(135deg, rgba(247,214,220,0.4), rgba(252,228,236,0.3));
+    border-left: 3px solid var(--rose);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--deep);
+    line-height: 1.9;
+  }
+
+  .btn-wrap { text-align: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<canvas id="petals-canvas"></canvas>
+<div id="page-transition"></div>
+<nav class="nav-dots">
+  <div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div>
+  <div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div>
+</nav>
+<button id="music-btn">♩</button>
+<div class="page-indicator">02 / 06</div>
+
+<div class="page-wrap">
+  <div class="page-bg-deco">
+    <div class="bg-circle bg-c1"></div>
+    <div class="bg-circle bg-c2"></div>
+  </div>
+
+  <div class="chapter-label reveal reveal-delay-1">Chapter One</div>
+
+  <h1 class="page-title reveal reveal-delay-1">The First Moment</h1>
+  <div class="page-title-sub reveal reveal-delay-2">I Truly Noticed You</div>
+
+  <div class="story-card reveal reveal-delay-2">
+    <div class="floral-corner floral-tl">✿</div>
+    <div class="floral-corner floral-br">✿</div>
+
+    <span class="phone-icon">📱</span>
+
+    <div class="hall-scene">
+      <div class="desk-figure"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-desk"></div></div>
+      <div class="desk-figure"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-desk"></div></div>
+      <div class="desk-figure"><div class="figure-head" style="background:var(--deep);opacity:1"></div><div class="figure-body" style="background:var(--deep)"></div><div class="figure-desk"></div></div>
+      <div class="desk-figure"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-desk"></div></div>
+      <div class="desk-figure"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-desk"></div></div>
+    </div>
+
+    <div class="story-text">
+      <p>The examination hall was wrapped in its usual solemn silence — every face still, every breath held, the college prayer drifting through the air like a quiet reverence.</p>
+
+      <div class="highlighted-moment">
+        And then, right in the middle of that sacred hush...<br>
+        your <strong>Pikachu ringtone</strong> decided it was the <em>perfect</em> time to make its grand entrance.
+      </div>
+
+      <p>Oh, the look on every face in that room! I had to press my lips together just to keep from laughing out loud.</p>
+
+      <p>In that one tiny, unplanned, completely <span class="highlight">hilarious moment</span> — you turned a dull examination hall into a memory that still makes me smile every single time it visits me.</p>
+
+      <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+      <p style="font-style:italic; opacity:0.75; font-size:1.1rem;">
+        Some people are noticed because they try to stand out.<br>
+        And some people are noticed simply because they are<br>
+        <span class="bold-serif">beautifully, unapologetically themselves.</span>
+      </p>
+    </div>
+
+    <div class="btn-wrap">
+      <a class="btn-next" data-nav="funny-memory.html">Continue the Story →</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
